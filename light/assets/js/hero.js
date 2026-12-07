@@ -130,6 +130,24 @@ new IntersectionObserver(es => { heroOnScreen = es[0].isIntersecting; if (heroOn
 
 /* ---------- loading (only on the scrub path) ---------- */
 let inited = false, started = false;
+/* the loading screen: covers the film until it can play, for at least a moment so it never flickers */
+const loader = document.getElementById('loader'), lbar = loader && loader.querySelector('.lbar i');
+const loaderT0 = performance.now();
+let loaderOpen = !!loader;
+if (loader) document.documentElement.classList.add('is-loading');
+function loaderProgress(f){ if (lbar) lbar.style.transform = `scaleX(${Math.max(.04, f).toFixed(3)})` }
+function hideLoader(now){
+  if (!loaderOpen) return; loaderOpen = false;
+  if (now === true){ loader.remove(); document.documentElement.classList.remove('is-loading'); return }
+  loaderProgress(1);
+  setTimeout(() => {
+    loader.classList.add('done');
+    document.documentElement.classList.remove('is-loading');
+    loadRamp();
+    setTimeout(() => loader.remove(), 900);
+  }, Math.max(0, 1200 - (performance.now() - loaderT0)));
+}
+setTimeout(hideLoader, 9000);   // never keep anyone waiting longer than this
 function initHeroOnce(){
   if (inited) return; inited = true;
   loadSnakes();
@@ -155,7 +173,7 @@ async function loadHeroBlob(){
     clearTimeout(watchdog); watchdog = setTimeout(() => ctrl.abort(), 20000);
     chunks.push(value); got += value.length;
     const frac = Math.min(1, got / total), now = performance.now();
-    if (now - lastRing > 100 || frac === 1){ lastRing = now; ring.style.setProperty('--ld', Math.round(126 * (1 - frac))) }
+    if (now - lastRing > 100 || frac === 1){ lastRing = now; ring.style.setProperty('--ld', Math.round(126 * (1 - frac))); loaderProgress(frac * .92) }
   }
   clearTimeout(watchdog);
   ring.style.setProperty('--ld', 0);
@@ -163,11 +181,12 @@ async function loadHeroBlob(){
   video.load();
   video.addEventListener('canplay', () => {
     stage.classList.remove('loading'); stage.classList.add('video-ready');
+    hideLoader();
     video.play().then(() => video.pause()).catch(() => {});   // iOS Safari only paints seeked frames after one play
     requestSeek(vt(heroProgress()) * video.duration);
   }, { once: true });
 }
-function failVideo(){ stage.classList.remove('loading'); stage.classList.add('video-failed') }
+function failVideo(){ stage.classList.remove('loading'); stage.classList.add('video-failed'); hideLoader() }
 
 /* ---------- the five static-hero gates, kept live ---------- */
 const GATES = [
@@ -185,6 +204,7 @@ function enableScrub(){
   updateCaptions(shown); onScroll();
 }
 function disableScrub(){
+  hideLoader(true);
   if (!scrubOn) return; scrubOn = false;
   setFilm(false);
   removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll);
