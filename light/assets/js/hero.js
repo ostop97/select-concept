@@ -98,12 +98,13 @@ function heroProgress(){
 }
 
 /* ---------- gated seeks ---------- */
-let seekBusy = false, pendingTime = null;
+let seekBusy = false, pendingTime = null, seekGuard = 0;
 function requestSeek(t){
   if (!video.duration || !stage.classList.contains('video-ready')) return;
   t = Math.min(t, video.duration - .04);
   if (seekBusy){ pendingTime = t; return }
   seekBusy = true; video.currentTime = t;
+  clearTimeout(seekGuard); seekGuard = setTimeout(() => { if (seekBusy){ seekBusy = false; if (pendingTime !== null){ const p = pendingTime; pendingTime = null; requestSeek(p) } } }, 400);
 }
 video.addEventListener('seeked', () => { seekBusy = false; if (pendingTime !== null){ const t = pendingTime; pendingTime = null; requestSeek(t) } });
 video.addEventListener('error', () => { seekBusy = false; pendingTime = null; failVideo() });
@@ -256,6 +257,20 @@ if (hold){
 }
 
 /* pause looping decoration on hidden tabs */
-document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+const syncPaused = () => document.body.classList.toggle('paused', document.visibilityState === 'hidden');
+document.addEventListener('visibilitychange', syncPaused);
+/* coming back to the page (Back button, tab switch): unfreeze and wake the film up again */
+function wakeFilm(){
+  syncPaused();
+  seekBusy = false; pendingTime = null;
+  if (scrubOn && stage.classList.contains('video-ready')){
+    video.play().then(() => video.pause()).catch(() => {});
+    target = heroProgress(); shown = target; lastTick = 0;
+    requestSeek(vt(shown) * video.duration); updateCaptions(shown); onScroll();
+  }
+}
+addEventListener('pageshow', wakeFilm);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wakeFilm() });
+addEventListener('focus', syncPaused);
 }
 }
