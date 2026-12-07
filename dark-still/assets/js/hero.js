@@ -9,9 +9,10 @@ const cine = document.getElementById('cine');
 const video = document.getElementById('hv');
 const ring = stage.querySelector('.ring');
 const posterLayer = stage.querySelector('.poster');
-const VIDEO_URL = 'assets/media/hero-scrub.mp4';
+const SMALL = matchMedia('(max-width: 760px)').matches;   // phones get a portrait crop, a third of the size
+const VIDEO_URL = SMALL ? 'assets/media/hero-scrub-m.mp4' : 'assets/media/hero-scrub.mp4';
 const POSTER_URL = 'assets/media/hero-poster.webp';
-const VIDEO_BYTES = 2840114;   // real size of hero-scrub.mp4 (every frame a keyframe for smooth scrubbing)
+const VIDEO_BYTES = SMALL ? 1066828 : 2840114;   // real size of hero-scrub.mp4 (every frame a keyframe for smooth scrubbing)
 const VEND = .84;              // the film reaches its last frame here; the rest of the scroll is the exit into the page
 const vt = p => Math.min(1, p / VEND);
 
@@ -134,17 +135,16 @@ function initHeroOnce(){
   loadSnakes();
   posterLayer.style.backgroundImage = `url('${POSTER_URL}')`;
   const img = new Image();
-  img.onload = () => { stage.classList.add('has-poster'); start() };
-  img.onerror = start;
+  img.onload = () => stage.classList.add('has-poster');
   img.src = POSTER_URL;
-  setTimeout(start, 4000);
+  start();                      // the film starts downloading at once, next to the poster
 }
 function start(){ if (started) return; started = true; loadHeroBlob().catch(failVideo) }
 async function loadHeroBlob(){
   stage.classList.add('loading');
   const ctrl = new AbortController();
   let watchdog = setTimeout(() => ctrl.abort(), 20000);
-  const res = await fetch(VIDEO_URL, { priority: 'low', signal: ctrl.signal });
+  const res = await fetch(VIDEO_URL, { priority: 'high', signal: ctrl.signal });
   if (!res.ok) throw new Error('no video');
   const total = Number(res.headers.get('Content-Length')) || VIDEO_BYTES;
   const reader = res.body.getReader();

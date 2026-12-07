@@ -8,7 +8,9 @@
 <meta name="description" content="Select, студія нішевої та бутікової парфумерії в Києві з 2014 року. Понад 100 брендів, оригінальні флакони та розпив від 3 мл. Доставка по Україні.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Tenor+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/select.css?v=51">
+<link rel="stylesheet" href="assets/css/select.css?v=52">
+<link rel="preload" href="assets/media/hero-scrub-m.mp4" as="fetch" crossorigin="anonymous" media="(max-width: 760px)">
+<link rel="preload" href="assets/media/hero-scrub.mp4" as="fetch" crossorigin="anonymous" media="(min-width: 761px)">
 </head>
 <body data-page="home" data-title="title.home">
 <a class="skip" href="#main" data-i18n="cine.skip">До вмісту</a>
@@ -50,7 +52,7 @@
 
       <div class="cb b5 outro" data-a=".88" data-b="1" data-ramp=".05">
         <p class="kicker" data-i18n="home.kicker">Київ · з 2014 року</p>
-        <img class="wm" src="assets/media/logo-gold.svg?v=51" alt="Select" width="170" height="56">
+        <img class="wm" src="assets/media/logo-gold.svg?v=52" alt="Select" width="170" height="56">
         <h2 class="sp wm-t" data-i18n="home.h1b">студія нішевої парфумерії</h2>
         <p class="sub" data-i18n="home.lead">Понад сто брендів світової нішевої та бутікової парфумерії. Оригінальні флакони від офіційних постачальників, увага до деталей і аромат, який стає частиною вас.</p>
       </div>
@@ -68,7 +70,7 @@
 
   <section class="wrap intro intro-static">
     <p class="kicker" data-i18n="home.kicker">Київ · з 2014 року</p>
-    <img class="wm" src="assets/media/logo-gold.svg?v=51" alt="Select" width="170" height="56">
+    <img class="wm" src="assets/media/logo-gold.svg?v=52" alt="Select" width="170" height="56">
     <h2 class="ih wm-t" data-i18n="home.h1b">студія нішевої парфумерії</h2>
     <p class="lead" data-i18n="home.lead">Понад сто брендів світової нішевої та бутікової парфумерії. Оригінальні флакони від офіційних постачальників, увага до деталей і аромат, який стає частиною вас.</p>
   </section>
@@ -202,11 +204,11 @@
 
 </main>
 <div id="ftr"></div>
-<script src="data/products.js?v=51"></script>
-<script src="i18n/i18n.js?v=51"></script>
-<script src="assets/js/app.js?v=51"></script>
-<script src="assets/js/hero.js?v=51"></script>
-<script src="assets/js/snakes-bg.js?v=51"></script>
+<script src="data/products.js?v=52"></script>
+<script src="i18n/i18n.js?v=52"></script>
+<script src="assets/js/app.js?v=52"></script>
+<script src="assets/js/hero.js?v=52"></script>
+<script src="assets/js/snakes-bg.js?v=52"></script>
 <script>
 /* studio photo: three real photos cross-fade every 3 seconds */
 {const r=document.getElementById('strot');if(r){const im=[...r.querySelectorAll('.sl')],d=[...r.querySelectorAll('.rot-dots i')];let k=0,t=null;const show=i=>{k=i%im.length;im.forEach((x,j)=>x.classList.toggle('on',j===k));d.forEach((x,j)=>x.classList.toggle('on',j===k))};const go=()=>{clearInterval(t);t=null;if(!document.hidden&&!matchMedia('not all').matches)t=setInterval(()=>show(k+1),3000)};document.addEventListener('visibilitychange',go);go()}}
