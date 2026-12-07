@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Програма лояльності та сертифікати | Select</title>
+<meta name="description" content="Кешбек 5% бонусами для зареєстрованих покупців Select. Подарункові сертифікати на будь-яку суму від 1 000 грн.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/select.css?v=51">
+</head>
+<body data-page="loyalty" data-title="title.loyalty">
+<div id="hdr"></div>
+<main class="wrap" style="padding-bottom:96px">
+  <header class="ph-h" style="border:0">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">Select</a><span>/</span><span data-i18n="lo.crumb">Програма лояльності</span></nav>
+    <div class="two" style="align-items:end"><h1 data-i18n="lo.h1">Кешбек 5% з кожної покупки</h1>
+      <p class="lead" data-i18n="lo.lead">Оформлюйте замовлення як зареєстрований покупець і отримуйте 5% бонусами. Використовуйте їх при наступних покупках.</p></div>
+  </header>
+
+  <section class="tiers rv">
+    <div class="tier hi"><div class="pct">5%</div><p class="kicker" style="margin-top:14px" data-i18n="lo.k1">кешбек бонусами</p><p class="muted" data-i18n="lo.k1p">Від суми, оплаченої грошима. Доставка не враховується.</p></div>
+    <div class="tier"><div class="pct">30%</div><p class="kicker" style="margin-top:14px" data-i18n="lo.k2">можна сплатити бонусами</p><p class="muted" data-i18n="lo.k2p">Для замовлень від 1 000 грн, у межах вашого балансу.</p></div>
+    <div class="tier"><div class="pct">1 = 1</div><p class="kicker" style="margin-top:14px" data-i18n="lo.k3">бонус дорівнює гривні</p><p class="muted" data-i18n="lo.k3p">Бонуси не обмінюються на гроші, списання добровільне.</p></div>
+  </section>
+
+  <section class="band rv">
+    <div class="two">
+      <div>
+        <p class="kicker" data-i18n="lo.hK">Як отримати бонуси</p>
+        <div class="svc" style="grid-template-columns:minmax(0,1fr);margin-top:12px">
+          <div><span>1</span><p><b data-i18n="lo.s1">Увійдіть в акаунт</b><span data-i18n="lo.s1p">Оформіть і оплатіть замовлення як зареєстрований покупець.</span></p></div>
+          <div><span>2</span><p><b data-i18n="lo.s2">Отримайте замовлення</b><span data-i18n="lo.s2p">Після підтвердження отримання бонуси стають доступними.</span></p></div>
+          <div><span>3</span><p><b data-i18n="lo.s3">Скористайтеся бонусами</b><span data-i18n="lo.s3p">При оформленні позначте «Використати бонусні бали», введіть кількість і натисніть «Застосувати».</span></p></div>
+        </div>
+      </div>
+      <div class="tier" style="align-self:start">
+        <p class="kicker" data-i18n="lo.cK">Порахуйте свій кешбек</p>
+        <div class="form" style="margin-top:16px">
+          <label><span data-i18n="lo.l1">Сума замовлення, ₴</span><input class="field" id="lsum" inputmode="numeric" value="10000"></label>
+          <label><span data-i18n="lo.l2">Ваш бонусний баланс</span><input class="field" id="lbal" inputmode="numeric" value="3000"></label>
+          <label style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:.02em;font-size:14px"><input type="checkbox" id="luse" checked style="width:18px;height:18px;accent-color:#e8d499"> <span data-i18n="lo.l3">Використати бонуси</span></label>
+          <p id="lout" style="margin:6px 0 0;line-height:1.9"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <p class="kicker" data-i18n="lo.tK">Умови програми</p>
+    <details class="qa"><summary data-i18n="lo.q1">Як розраховується кешбек?</summary><div class="a"><p data-i18n="lo.a1">За товари на 10 000 грн, повністю оплачені грошима, ви отримаєте 500 бонусів. Якщо 3 000 грн сплатити бонусами, кешбек становитиме 350 бонусів: 5% від решти 7 000 грн. Доставка до розрахунку не входить.</p></div></details>
+    <details class="qa"><summary data-i18n="lo.q2">Скільки бонусів можна використати?</summary><div class="a"><p data-i18n="lo.a2">Якщо товари після знижок коштують від 1 000 грн, бонусами можна сплатити до 30% їхньої вартості, але не більше доступного балансу. Доставка оплачується окремо.</p></div></details>
+    <details class="qa"><summary data-i18n="lo.q3">Що буде при скасуванні або поверненні?</summary><div class="a"><p data-i18n="lo.a3">За неоплачене чи скасоване замовлення кешбек не нараховується. При підтвердженому поверненні кешбек за повернуті товари анулюється, а витрачені на них бонуси повертаються.</p></div></details>
+    <details class="qa"><summary data-i18n="lo.q4">Як враховуються акції та промокоди?</summary><div class="a"><p data-i18n="lo.a4">Кешбек розраховується після знижок і списання бонусів. Можливість поєднання пропозицій визначають умови конкретної акції.</p></div></details>
+  </section>
+
+  <section class="band rv" id="cert" style="margin-top:40px;border-top:1px solid var(--line)">
+    <div class="cert">
+      <div>
+        <div class="cert-card" aria-label="Попередній перегляд сертифіката">
+          <div style="display:flex;justify-content:space-between;align-items:start;position:relative"><img data-img="logo" alt="Select" id="certlogo"><span class="to" data-i18n="lo.gift">Подарунковий сертифікат</span></div>
+          <div style="position:relative"><div class="amt" id="camt">3 000 ₴</div><div class="to" id="ctoname" style="margin-top:10px" data-i18n="lo.for">для особливої людини</div></div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker" data-i18n="lo.gK">Подарункові сертифікати</p>
+        <h2 style="font-size:clamp(36px,4vw,56px);font-weight:400;margin:12px 0 14px" data-i18n="lo.gH">Мистецтво дарувати емоції</h2>
+        <p class="lead" data-i18n="lo.gP">Запрошення у світ нішевої парфумерії для тих, хто цінує витонченість. Сертифікат на будь-яку суму від 1 000 грн.</p>
+        <form class="form" id="certf">
+          <div class="amts" id="amts" role="group" aria-label="Сума"></div>
+          <label><span data-i18n="lo.own">Інша сума, ₴</span><input class="field" id="cown" inputmode="numeric"></label>
+          <label><span data-i18n="lo.to">Кому</span><input class="field" id="cto" maxlength="40"></label>
+          <label><span data-i18n="lo.ph">Ваш телефон або Viber</span><input class="field" type="tel" required></label>
+          <button class="btn solid" data-i18n="lo.order">Замовити сертифікат</button>
+          <div class="ok" id="cok" role="status" data-i18n="lo.ok">Дякуємо! Менеджер напише вам у Viber або Telegram. Це демо: нічого не надіслано.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="ftr"></div>
+<script src="data/products.js?v=51"></script>
+<script src="i18n/i18n.js?v=51"></script>
+<script src="assets/js/app.js?v=51"></script>
+</body>
+</html>

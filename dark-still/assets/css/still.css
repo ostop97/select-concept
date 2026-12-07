@@ -1,0 +1,16 @@
+/* Still version: no motion anywhere. Loaded after select.css. */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html{scroll-behavior:auto}
+.rv,.rv.in{opacity:1!important;transform:none!important}
+.sketch path{stroke-dashoffset:0!important}
+.snow,.cue,.ring{display:none!important}
+.mq,.mq *{animation:none!important}
+/* wide screens: bottle on the right, words on the left, so nothing overlaps */
+@media (min-width:900px){
+  .stage{align-items:center;min-height:min(100svh,860px)}
+  .stage .poster{background-size:auto 84%;background-position:76% 50%}
+  .cstat{width:56%;text-align:left;background:none;padding:clamp(48px,8vh,96px) 0 clamp(48px,8vh,96px) calc(var(--gut) + 2vw)}
+  .cstat .h{margin-left:0;font-size:clamp(56px,5.6vw,88px)}
+  .cstat .sub{margin-left:0}
+  .cstat .acts{justify-content:flex-start}
+}

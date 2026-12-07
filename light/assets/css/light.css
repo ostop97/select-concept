@@ -1,0 +1,45 @@
+/* Light version: ivory paper, dark ink, deeper gold. Loaded after select.css. */
+:root{
+  color-scheme:light;
+  --noir:#f6f1e8; --noir-2:#efe8dc; --noir-3:#e6ddce;
+  --ink:#1a1714; --soft:#5d564c; --mute:#857c70;
+  --gold:#9a7a2e; --gold-2:#7d6224; --gold-dim:rgba(154,122,46,.3);
+  --line:rgba(26,23,20,.14);
+  --tshadow:none;
+}
+.btn.solid{color:#f6f1e8}
+.btn.solid:hover{background:#7d6224;border-color:#7d6224;color:#fff}
+.topbar{color:#fbf8f2}
+.hdr,body.scrolled .hdr,#hdr .hdr{background:rgba(246,241,232,.95)}
+.search{background:rgba(246,241,232,.98)}
+.dots button{background:rgba(26,23,20,.25)}
+.card,.wt,.edit .tx{background:#fbf8f2;border-color:rgba(26,23,20,.1)}
+.card:hover,.wt:hover{border-color:rgba(154,122,46,.5)}
+.card .qv{background:rgba(251,248,242,.92);color:var(--ink)}
+.wt .sk-sm{background:#fbf8f2;border-color:rgba(154,122,46,.45)}
+.ftr,.ftr.min{background:var(--noir-2)}
+.ftr.min .sub-f{border-bottom-color:rgba(26,23,20,.3)}
+.slots li{background:#fbf8f2}
+.gph{background:#efe8dc}
+.cert-card{color:#f3efe6}
+.bgsnake{opacity:.16}
+.sketch{stroke:#9a7a2e}
+/* the film keeps its own dark world, so its text stays light */
+.cine,.cine .stage{--ink:#f3efe6;--soft:#cfc8bb;--gold:#e8d499;--gold-2:#c9b26f;--line:rgba(243,239,230,.16);--tshadow:0 1px 2px rgba(6,5,4,.95),0 3px 12px rgba(6,5,4,.78),0 10px 44px rgba(6,5,4,.8);color:#f3efe6}
+.cine .btn.solid{color:#0b0b0c}
+.cine .btn.solid:hover{background:#f3e3b4;border-color:#f3e3b4;color:#0b0b0c}
+/* the editorial photo card over a dark image keeps light text */
+.edcard{color:#f3efe6;--ink:#f3efe6;--soft:#d8d1c4;--gold:#e8d499}
+/* the film fades out into the light page, so the closing lines use dark ink */
+.stage .fade{background:#f6f1e8}
+.cine .cb.outro,.cine .cb.outro h2{--ink:#1a1714;color:#1a1714;text-shadow:none}
+.cine .cb.outro .sub{color:#5d564c}
+.cine .cb.outro .eyebrow,.cine .cb.outro .k{color:#9a7a2e}
+/* text that was hard-coded light */
+.story p,.prose p,.prose li,.loy.min p,.capbar .cap{color:#2c2722}
+.instock{color:#3f7a2e}
+/* gold wordmark heading on ivory */
+.cine .cb.outro{--gold:#9a7a2e;--soft:#5d564c}
+.cine .cb.outro .wm-t{color:#1a1714;text-shadow:none}
+.wm{filter:drop-shadow(0 4px 14px rgba(90,60,10,.18))}
+.logo img{filter:invert(1) brightness(.25)}
